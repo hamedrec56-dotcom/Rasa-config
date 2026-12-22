@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "proxy_sources": [
+    "https://raw.githubusercontent.com/mehrtat/vless-collector/main/sub.txt"
+  ],
+  "hosts": [
+    { "name": "pomf2",   "url": "https://pomf2.lain.la/upload.php", "field": "files[]", "parse": "pomf", "limit_mb": 200, "tier": 0 },
+    { "name": "tempsh",  "url": "https://temp.sh/upload",           "field": "file",    "parse": "text", "limit_mb": 200, "tier": 0 },
+    { "name": "filebin", "url": "https://filebin.net",              "field": "",        "parse": "bin",  "limit_mb": 100, "tier": 0, "raw": "POST" },
+    { "name": "litterbox", "url": "https://litterbox.catbox.moe/resources/internals/api.php", "field": "fileToUpload", "parse": "text", "limit_mb": 200, "tier": 1,
+      "extra": { "reqtype": "fileupload", "time": "72h" } },
+    { "name": "catbox",  "url": "https://catbox.moe/user/api.php",  "field": "fileToUpload", "parse": "text", "limit_mb": 200, "tier": 1,
+      "extra": { "reqtype": "fileupload" }, "enabled": true }
+  ]
+}
